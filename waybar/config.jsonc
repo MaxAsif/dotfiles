@@ -7,6 +7,7 @@
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
+        "custom/launcher",
         "sway/workspaces",
         "sway/mode",
         "sway/scratchpad"
@@ -17,12 +18,13 @@
     ],
     "modules-right": [
         "idle_inhibitor",
+        "custom/lid-inhibitor",
         "pulseaudio",
         "network",
         "power-profiles-daemon",
-        // "cpu",
-        // "memory",
-        // "temperature",
+        "cpu",
+        "memory",
+        "temperature",
         "backlight",
         // "sway/language",
         "battery",
@@ -33,10 +35,18 @@
     ],
     "output": ["eDP-1", "HDMI-A-1"],
     // Modules configuration
+    // App search: same launcher as $mod+d ($menu in sway config); click again to close
+    "custom/launcher": {
+        "format": "\uf002",
+        "tooltip-format": "Search apps (Super+D)",
+        "on-click": "pkill -x wofi || wofi --show drun --style ~/.config/wofi/menu.css"
+    },
     "sway/workspaces": {
         "disable-scroll": true,
         "all-outputs": true,
         "warp-on-scroll": false,
+        // Right click: pick a workspace and the screen to move it to
+        "on-click-right": "$HOME/.config/waybar/scripts/move-workspace.sh",
         "format": "{name}: {icon}",
         "format-icons": {
             "1": "",
@@ -100,6 +110,18 @@
             "activated": "",
             "deactivated": ""
         }
+    },
+    "custom/lid-inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "🔒",
+            "deactivated": "💻"
+        },
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/lid-inhibitor.sh",
+        "on-click": "$HOME/.config/waybar/scripts/lid-inhibitor.sh toggle",
+        "interval": 5,
+        "signal": 8
     },
     "tray": {
         // "icon-size": 21,

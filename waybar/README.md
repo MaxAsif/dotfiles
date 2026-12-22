@@ -3,5 +3,5 @@
 ```
 sudo dnf install waybar
 mkdir -p ~/.config/waybar
-cp * ~/.config/waybar/
+cp -r * ~/.config/waybar/
 ```

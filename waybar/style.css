@@ -90,6 +90,7 @@ button:hover {
 #tray,
 #mode,
 #idle_inhibitor,
+#custom-lid-inhibitor,
 #scratchpad,
 #power-profiles-daemon,
 #custom-notification,
@@ -257,8 +258,27 @@ label:focus {
     color: #2d3436;
 }
 
+#custom-lid-inhibitor {
+    background-color: #2d3436;
+}
+
+#custom-lid-inhibitor.activated {
+    background-color: #ecf0f1;
+    color: #2d3436;
+}
+
 #custom-notification {
     background-color: #2d3436;
+}
+
+#custom-launcher {
+    padding: 0 12px;
+    color: #ffffff;
+    background-color: #2d3436;
+}
+
+#custom-launcher:hover {
+    background-color: #64727D;
 }
 
 #mpd {
