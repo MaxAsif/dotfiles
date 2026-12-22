@@ -42,5 +42,9 @@ command = "fish"
 width   = "80%"
 height  = "80%"
 
+[terminal]
+# Executable used for new interactive panes. Empty means $SHELL, then /bin/sh.
+default_shell = "/usr/bin/fish"
+
 [ui]
 show_agent_labels_on_pane_borders = true
