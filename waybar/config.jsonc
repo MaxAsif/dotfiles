@@ -19,6 +19,7 @@
     "modules-right": [
         "idle_inhibitor",
         "custom/lid-inhibitor",
+        "custom/wayvnc",
         "pulseaudio",
         "network",
         "power-profiles-daemon",
@@ -122,6 +123,16 @@
         "on-click": "$HOME/.config/waybar/scripts/lid-inhibitor.sh toggle",
         "interval": 5,
         "signal": 8
+    },
+    // VNC server: left click switches the streamed screen, right click starts or stops it
+    "custom/wayvnc": {
+        "format": "\uf390{text}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/wayvnc.sh",
+        "on-click": "$HOME/.config/waybar/scripts/wayvnc.sh switch",
+        "on-click-right": "$HOME/.config/waybar/scripts/wayvnc.sh toggle",
+        "exec-on-event": false,
+        "restart-interval": 5
     },
     "tray": {
         // "icon-size": 21,

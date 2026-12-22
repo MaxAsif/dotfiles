@@ -91,6 +91,7 @@ button:hover {
 #mode,
 #idle_inhibitor,
 #custom-lid-inhibitor,
+#custom-wayvnc,
 #scratchpad,
 #power-profiles-daemon,
 #custom-notification,
@@ -265,6 +266,18 @@ label:focus {
 #custom-lid-inhibitor.activated {
     background-color: #ecf0f1;
     color: #2d3436;
+}
+
+#custom-wayvnc {
+    background-color: #2d3436;
+}
+
+#custom-wayvnc.stopped {
+    color: #7f8c8d;
+}
+
+#custom-wayvnc.connected {
+    background-color: #d35400;
 }
 
 #custom-notification {
